@@ -672,6 +672,12 @@ rect.cgw{fill:var(--cg);stroke:var(--cg)}
 :root[data-theme="medium"]{
   --bg:#cdc5b8; --panel:#dcd5c9; --panel2:#c6bdae; --ink:#16130f; --muted:#4a443b; --line:#b3a999;
   --accent:#a5400e; --accent-ink:#fff; color-scheme:light }
+
+/* Pestañas nítidas en iPad: sin capa de desplazamiento (Safari la rasteriza borrosa con zoom) y más contraste */
+html[data-layout="ipad"] .tabs{overflow:visible;flex-wrap:wrap}
+.tabs button{color:color-mix(in srgb,var(--ink) 78%,var(--bg))}
+.tabs button .ti{stroke:var(--muted)}
+.tabs button.on .ti{stroke:var(--accent)}
 </style>
 
 <div class="wrap">
