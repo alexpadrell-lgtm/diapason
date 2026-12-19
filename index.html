@@ -713,6 +713,38 @@ html[data-layout="ipad"] .tabs{overflow:visible;flex-wrap:wrap}
 /* Alineación de filas: controles sueltos (44 px) con el mismo eje que las pastillas segmentadas (52 px) */
 .posrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .view .bar>.grp>.lbl+:not(.chips):not(.posrow),.view .ctrls2>.grp>.lbl+:not(.chips),#pSetGrp>.lbl+.chips{margin-block:4px}
+
+/* ---- Canciones ---- */
+.sg-meta{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+.sg-meta b{color:var(--ink)}
+.sg-time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.sg-bar{position:relative;display:flex;gap:4px;padding:16px 4px 4px;border-left:2px solid var(--line);background:color-mix(in srgb,var(--panel2) 55%,transparent);border-radius:4px 10px 10px 4px}
+.sg-bn{position:absolute;top:2px;left:6px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sg-ch{min-width:0;min-height:var(--tap,44px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid var(--line);border-top:4px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);padding:3px 2px;cursor:pointer}
+.sg-ch.fTc{border-top-color:var(--fT)}.sg-ch.fSc{border-top-color:var(--fS)}.sg-ch.fDc{border-top-color:var(--fD)}
+.sg-ch .rn{font-size:11px;color:var(--muted);line-height:1}.sg-ch .cn{font-weight:800;font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sg-ch.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sg-ch.on .rn{color:inherit;opacity:.75}
+.sg-ch.nx{outline:2px dashed var(--accent);outline-offset:1px}
+.sg-ch.hold .cn{font-weight:600;font-size:12.5px;color:var(--muted)}.sg-ch.hold.on .cn{color:inherit}
+.sg-teach{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin:0 0 8px}
+.sg-now,.sg-next{background:var(--panel2);border-radius:12px;padding:10px 12px}
+.sg-next{border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);background:none}
+.sg-k{font-size:12.5px;color:var(--muted);margin-bottom:2px}.sg-k b{color:var(--ink);font-size:14px}
+.sg-name{font-size:26px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.15}
+.sg-deg{font-size:14px;font-weight:800;padding:2px 9px;border-radius:999px;color:#fff;background:var(--muted)}
+.sg-deg.fTc{background:var(--fT)}.sg-deg.fSc{background:var(--fS)}.sg-deg.fDc{background:var(--fD)}
+.sg-x{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.sg-tones{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px}
+.sg-now p,.sg-next p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.legend .lg-ch{background:var(--r)}.legend .lg-sc{background:var(--sc)}.legend .lg-ghost{background:none;border:2px dashed var(--muted)}.legend .lg-com{background:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--muted)}.legend .lg-orn{background:#c28a12}.legend .lg-tg{background:none;border:2px solid var(--accent)}
+.sg-warn{color:var(--ink)}
+.nt.orn .bd{fill:#c28a12;stroke:#fff;stroke-width:1.5}.nt.orn text{fill:#fff;font-weight:800}
+.sg-about{margin-top:8px}.sg-about p{margin:6px 0;font-size:14px;line-height:1.5}
+.sg-tr #sgBpm{font-weight:800;font-size:21px;min-width:3.2em;text-align:center}.sg-tr #sgBpm small{font-size:12px;font-weight:600;color:var(--muted)}
+.sg-tr #sgInst{margin-left:auto}
+@media (max-width:1199px){.sg-time{grid-template-columns:repeat(5,minmax(0,1fr))}.sg-teach{grid-template-columns:1fr}}
+html[data-layout="pc"] .sg-teach{grid-template-columns:1fr}
+@media (max-width:700px){.sg-time{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <div class="wrap">
@@ -723,6 +755,7 @@ html[data-layout="ipad"] .tabs{overflow:visible;flex-wrap:wrap}
   </div>
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-tab="progresiones"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V8M9 18V5M14 18v-7M19 18V9"/></svg><span>Progresiones</span></button>
+    <button role="tab" data-tab="canciones"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Canciones</span></button>
     <button role="tab" data-tab="teoria"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Teoría</span></button>
     <button role="tab" data-tab="triadas"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 20 19H4z"/></svg><span>Triadas</span></button>
     <button role="tab" data-tab="caged"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="6" height="12" rx="1.5"/><rect x="9" y="6" width="6" height="12" rx="1.5"/><rect x="15.5" y="6" width="6" height="12" rx="1.5"/></svg><span>CAGED</span></button>
@@ -800,6 +833,29 @@ html[data-layout="ipad"] .tabs{overflow:visible;flex-wrap:wrap}
         <div class="mxch" data-k="bass"><label class="mxon"><input type="checkbox" id="tBass"><span>Bajo</span></label><input type="range" id="mBass" min="0" max="1" step="0.01" aria-label="Volumen del bajo"><output id="mOBass"></output></div>
         <div class="mxch" data-k="drums"><label class="mxon"><input type="checkbox" id="tDrums"><span>Batería</span></label><input type="range" id="mDrums" min="0" max="1" step="0.01" aria-label="Volumen de la batería"><output id="mODrums"></output></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANCIONES -->
+<section class="view" id="v-canciones">
+  <div class="panel">
+    <div class="bar">
+      <div class="grp"><label class="lbl" for="sgSel">Canción</label><span id="sgSel" aria-label="Canción"></span></div>
+      <div class="grp"><span class="lbl">Ver en el mástil</span><div class="chips" id="sgMode"></div></div>
+      <div class="grp"><span class="lbl">Practicar</span><div class="chips" id="sgLoop"></div></div>
+    </div>
+    <p class="sg-meta" id="sgMeta"></p>
+    <div class="sg-time" id="sgTime" aria-label="Compases de la canción"></div>
+    <div class="sg-teach" id="sgTeach"></div>
+    <div class="fbwrap" id="sgBoard"></div>
+    <div class="legend" id="sgLeg"></div>
+    <div class="tipbox" id="tipSg"></div>
+    <details class="helpd sg-about" id="sgAbout"><summary>Sobre la canción y su armonía</summary><div id="sgAboutTxt"></div></details>
+    <div class="transport sg-tr">
+      <button class="play" id="sgPlay" aria-label="Reproducir"></button>
+      <div class="bpm" title="Tempo"><button class="chip sm" id="sgDn" aria-label="Más lento">−</button><output id="sgBpm"></output><button class="chip sm" id="sgUp" aria-label="Más rápido">+</button><div class="beats" id="sgBeats" aria-hidden="true"></div></div>
+      <div class="chips" id="sgInst" aria-label="Qué suena"></div>
     </div>
   </div>
 </section>
@@ -1753,7 +1809,7 @@ function renderBeats(){
 }
 function playIcon(){$('playBtn').innerHTML=P.playing?'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('playBtn').setAttribute('aria-label',P.playing?'Parar':'Reproducir')}
 function startPlay(){
-  unlock();const ac=audio();if(!ac)return;buildSeq();P.step=0;
+  try{sgStop()}catch(e){}unlock();const ac=audio();if(!ac)return;buildSeq();P.step=0;
   // empieza desde el acorde seleccionado
   const idx=P.seq.findIndex(x=>x.ci===pCur);P.step=idx<0?0:idx;
   P.next=ac.currentTime+.15;P.gen++;P.playing=true;P.timer=setInterval(tick,25);tick();playIcon();
@@ -2312,8 +2368,120 @@ function bindFretRange(){const el=$('sRng');if(!el)return;
     e.preventDefault();e.stopPropagation();const k=+h.dataset.k;setFretRange(k,+h.getAttribute('aria-valuenow')+d);refocus(k)};
 }
 
+/* ============ Canciones: armonía y análisis (sin transcripciones ni letras) ============ */
+// fr: trastes de 6ª a 1ª (null = no suena). r: índice en ROOTS. q: tipo en CH.
+const SONGS=[{id:'littlewing',title:'Little Wing',artist:'Jimi Hendrix',year:1967,album:'Axis: Bold as Love',bpm:70,
+  key:'Mi menor (con color de Sol mayor)',form:'10 compases en 4/4 que se repiten, sin puente',
+  about:`<p><b>Forma.</b> Una sola secuencia de 10 compases en 4/4, lenta, que se repite en toda la canción: Em | G | Am | Em | Bm B♭ | Am C | G Fadd9 | C | D | (respiro).</p>
+<p><b>Tonalidad.</b> El centro es Mi menor: empieza y vuelve siempre a Em. Pero usa los mismos acordes que Sol mayor, y por eso hay quien la lee en Sol (el final C – D – Em sería IV – V – vi, una cadencia rota). Las dos lecturas comparten armadura; cambia qué acorde oyes como casa.</p>
+<p><b>Lo cromático.</b> B♭ es un acorde de paso: el bajo baja por semitonos Si – Si♭ – La. Fadd9 no es de Mi menor: se puede oír como préstamo del modo frigio (♭II) o como el IV de Do que prepara el C.</p>
+<p><b>Afinación.</b> En la grabación original la guitarra está afinada medio tono abajo, así que suena en Mi♭ menor. Aquí está en afinación normal (Mi menor). Para tocar encima del disco, baja todas las cuerdas medio tono.</p>
+<p class="muted">Aquí tienes la armonía, el análisis y ejercicios de estilo propios. La parte de guitarra exacta de Hendrix y la letra no se incluyen porque tienen derechos de autor.</p>`,
+  C:{Em:{r:4,q:'min',fr:[0,2,2,0,0,0]},G:{r:7,q:'maj',fr:[3,2,0,0,0,3]},Am:{r:9,q:'min',fr:[null,0,2,2,1,0]},
+     Bm:{r:11,q:'min',fr:[null,2,4,4,3,2]},Bb:{r:10,q:'maj',fr:[null,1,3,3,3,1]},C:{r:0,q:'maj',fr:[null,3,2,0,1,0]},
+     F:{r:5,q:'add9',fr:[null,null,3,2,1,3]},D:{r:2,q:'maj',fr:[null,null,0,2,3,2]}},
+  scale:{r:4,semis:[0,3,5,7,10],deg:[1,3,4,5,7],name:'pentatónica de Mi menor'},
+  seq:[
+   {c:'Em',b:4,g:'i',f:'T',t:'Tónica: el reposo. Toda la canción gira alrededor de Mi menor (Mi, Sol, Si).'},
+   {c:'G',b:4,g:'♭III',f:'T',t:'Sol mayor es el relativo mayor de Mi menor: comparte Sol y Si. Por eso el cambio suena suave: solo cambia Mi por Re.'},
+   {c:'Am',b:4,g:'iv',f:'S',t:'Subdominante menor: se aleja del reposo y crea movimiento. Comparte Mi con Em.'},
+   {c:'Em',b:4,g:'i',f:'T',t:'Vuelta a casa. Hasta aquí todo es de Mi menor: i – ♭III – iv – i.'},
+   {c:'Bm',b:2,g:'v',f:'D',t:'v menor: el quinto grado de Mi menor natural, sin la sensible Re♯. No «empuja» hacia Em como lo haría un B mayor: es el sonido modal, eólico.'},
+   {c:'Bb',b:2,g:'♭V',f:'S',x:'cromático',t:'Acorde de paso: no es de la tonalidad. El bajo baja por semitonos Si → Si♭ → La hasta el Am. Escúchalo como un puente, no como una función.'},
+   {c:'Am',b:2,g:'iv',f:'S',t:'Llega el iv medio tono por debajo del Si♭: así se cierra la bajada cromática.'},
+   {c:'C',b:2,g:'♭VI',f:'S',t:'♭VI: el acorde más luminoso de Mi menor. Comparte Do y Mi con Am, así que solo cambian dos notas.'},
+   {c:'G',b:2,g:'♭III',f:'T',t:'Otra vez el relativo mayor. Fíjate en los cuatro acordes que empiezan en el C anterior: C – G – F – C es un I – V – IV – I en Do, la bajada V → IV típica del rock.'},
+   {c:'F',b:2,g:'♭II',f:'S',x:'prestado',t:'Fa no está en Mi menor. Puedes oírlo como préstamo del modo frigio (♭II) o como el IV de Do que nos lleva al C. Con la 9ª añadida (Sol) suena abierto, muy de Hendrix.'},
+   {c:'C',b:4,g:'♭VI',f:'S',t:'Reposo momentáneo en Do: cierra el I – V – IV – I de Do. Desde aquí arranca la cadencia final.'},
+   {c:'D',b:4,g:'♭VII',f:'D',t:'♭VII → i: la cadencia del rock en menor, sin sensible. C – D – Em es ♭VI – ♭VII – i. Leído en Sol mayor sería IV – V – vi, una cadencia rota.'},
+   {c:'D',b:4,g:'♭VII',f:'D',hold:true,t:'Compás de respiro: deja sonar el Re y prepara la vuelta a Em. Aquí es donde más se adorna en este estilo.'}
+  ]}];
+const curSong=()=>SONGS.find(x=>x.id===S.sgId)||SONGS[0];
+const SG={playing:false,timer:0,next:0,step:0,seq:[],gen:0,beat:-1};let sgCur=0;
+function sgChord(sg,k){const d=sg.C[k];return chord(ROOTS[d.r],d.q)}
+function sgVo(sg,k){const d=sg.C[k],ch=sgChord(sg,k),notes=[];d.fr.forEach((f,s)=>{if(f==null)return;const pc=(OPEN[s]+f)%12,t=ch.tones.find(x=>x.pc===pc);notes.push({s,f,t})});return{frets:d.fr,notes,ch,barre:chBarre(d.fr)}}
+function sgName(ch){return ch.q==='add9'?nn(ch.root)+'add9':cname(ch)}
+// Adornos de estilo: 9ª y 4ª del acorde a 1–2 trastes por encima de una nota del acorde en las tres cuerdas agudas
+function sgOrn(sg,k){const v=sgVo(sg,k),r=v.ch.root.pc,ok={[(r+2)%12]:'9',[(r+5)%12]:'4'},out=[];
+  v.notes.filter(n=>n.s>=3).forEach(n=>{for(const d of [1,2]){const f=n.f+d;if(f>5)continue;const pc=(OPEN[n.s]+f)%12;if(ok[pc]&&!v.notes.some(m=>m.s===n.s&&m.f===f)){out.push({s:n.s,f,from:n.f,lab:ok[pc]});break}}});return out}
+function sgItems(){const sg=curSong(),n=sg.seq.length;if(S.sgLoop==='pair'){const a=sgCur%n;return [a,(a+1)%n]}return sg.seq.map((_,i)=>i)}
+function sgBuild(){SG.seq=[];sgItems().forEach(i=>{const it=curSong().seq[i];for(let b=0;b<it.b;b++)SG.seq.push({i,b,len:it.b})})}
+function sgIcon(){$('sgPlay').innerHTML=SG.playing?'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('sgPlay').setAttribute('aria-label',SG.playing?'Parar':'Reproducir')}
+function sgStart(){unlock();const ac=audio();if(!ac)return;if(P.playing)stopPlay();sgBuild();const k=SG.seq.findIndex(x=>x.i===sgCur);SG.step=k<0?0:k;
+  SG.next=ac.currentTime+.15;SG.gen++;SG.playing=true;SG.timer=setInterval(sgTick,25);sgTick();sgIcon();wakeOn()}
+function sgStop(){if(!SG.playing)return;SG.playing=false;SG.gen++;clearInterval(SG.timer);hushPlay();SG.beat=-1;const bd=$('sgBoard');if(bd)bd.classList.remove('cue');sgIcon();sgBeats();try{P.wake&&!P.playing&&(P.wake.release(),P.wake=null)}catch(e){}}
+function sgTick(){if(!SG.playing||!AC)return;const spb=60/(S.sgBpm||curSong().bpm);
+  const now=AC.currentTime;if(SG.next<now-.03){const miss=Math.ceil((now+.03-SG.next)/spb);SG.step=(SG.step+miss)%SG.seq.length;SG.next+=miss*spb}
+  while(SG.next<AC.currentTime+.12){const ii=SG.step%SG.seq.length;sgSched(SG.seq[ii],SG.next,spb,ii);SG.next+=spb;SG.step=(SG.step+1)%SG.seq.length}}
+function sgSched(bt,t,spb,ii){const sg=curSong(),it=sg.seq[bt.i],v=sgVo(sg,it.c),total=SG.seq.length;
+  if(S.drums)drumBeat('ballad',ii,t,spb,total,ii===0);
+  if(S.click)click(t,bt.b===0);
+  if(S.bass&&!it.hold&&bt.b%2===0)bassNote(v.ch.root.pc,t,spb*Math.min(2,bt.len-bt.b)*.92);
+  if(S.guitar){const mode=S.sgMode||'link';
+    if(it.hold){if(bt.b===0)strum(v.notes,t,.7,.03)}
+    else if(mode==='imp'){if(bt.b===0)strum(v.notes,t,.55,.03)}
+    else if(mode==='orn'){const O=sgOrn(sg,it.c);
+      if(bt.b===0)strum(v.notes,t,.9,.028);
+      else if(O.length&&bt.b%2===1){const o=O[(bt.i+bt.b)%O.length],sw=spb/2;pluck(OPEN[o.s]+o.from,t,.6,1.2,o.s);pluck(OPEN[o.s]+o.f,t+sw*.5,.5,1,o.s);pluck(OPEN[o.s]+o.from,t+sw,.42,1.4,o.s)}
+      else strum(v.notes.filter(n=>n.s>=2),t,.5,.02)}
+    else{if(bt.b===0)strum(v.notes,t,.95,.03);else{const hi=v.notes.slice(-3),lo=v.notes[0];[0,1].forEach(h=>{const x=h?hi[(bt.b+1)%hi.length]:(bt.b%2?hi[0]:lo);if(x)pluck(midi(x),t+h*spb/2,h?.55:.7,1.8,x.s)})}}}
+  const g=SG.gen,lat=AC.outputLatency||AC.baseLatency||0;
+  setTimeout(()=>{if(!SG.playing||g!==SG.gen)return;SG.beat=bt.b;const bd=$('sgBoard');if(bd)bd.classList.toggle('cue',bt.len>1&&bt.b===bt.len-1);if(sgCur!==bt.i){sgCur=bt.i;renderSongStage()}else sgBeats()},Math.max(0,(t-AC.currentTime+lat)*1000))}
+function sgBeats(){const it=curSong().seq[sgCur];const el=$('sgBeats');if(!el)return;el.innerHTML=Array.from({length:it.b},(_,i)=>`<i class="${SG.playing&&i===SG.beat?'on':''}"></i>`).join('')}
+function sgPrep(sg,a,b){const v=sgVo(sg,sg.seq[a].c),w=sgVo(sg,sg.seq[b].c),stay=[],moves=[],pcs=new Set(v.ch.tones.map(x=>x.pc)),com=w.ch.tones.filter(x=>pcs.has(x.pc)).map(x=>nn(x));
+  v.notes.forEach(n=>{const f2=w.frets[n.s];if(f2===n.f&&n.f>0)stay.push(`la ${6-n.s}ª cuerda, traste ${n.f}`);else if(f2!=null&&f2!==n.f)moves.push(n)});
+  const bassA=v.notes[0],bassB=w.notes[0];let s='';
+  if(sg.seq[a].c===sg.seq[b].c)return 'Mismo acorde: mantén la forma y deja sonar.';
+  s+=com.length?`Notas en común: <b>${com.join(', ')}</b>. `:'Ninguna nota en común: cambio de color total. ';
+  s+=stay.length?`Deja el dedo en ${stay.join(' y ')}. `:'';
+  s+=`El bajo va de ${nn(bassA.t)} a ${nn(bassB.t)}.`;return s}
+function renderSongs(){
+  const sg=curSong();if(S.sgBpm==null)S.sgBpm=sg.bpm;
+  dsel($('sgSel'),SONGS.map(x=>({v:x.id,l:x.title+' · '+x.artist})),sg.id,v=>{sgStop();S.sgId=v;S.sgBpm=null;sgCur=0;save();renderSongs()});
+  seg($('sgMode'),[{v:'link',l:'Enlaces'},{v:'orn',l:'Adornos de estilo'},{v:'imp',l:'Improvisar'}],S.sgMode||'link',v=>{S.sgMode=v;save();renderSongs()},true);
+  seg($('sgLoop'),[{v:'all',l:'Toda la canción'},{v:'pair',l:'Solo este cambio'}],S.sgLoop||'all',v=>{S.sgLoop=v;save();if(SG.playing){sgStop();sgStart()}renderSongs()},true);
+  seg($('sgInst'),[{v:'guitar',l:'Guitarra'},{v:'bass',l:'Bajo'},{v:'drums',l:'Batería'},{v:'click',l:'Metrónomo'}].map(o=>Object.assign(o,{l:(S[o.v]?'✓ ':'')+o.l})),null,v=>{S[v]=!S[v];save();renderSongs()},true);
+  $('sgInst').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',!!S[['guitar','bass','drums','click'][i]]));
+  $('sgMeta').innerHTML=`<b>${sg.artist}</b> · ${sg.year} · ${sg.album} — ${sg.key} · ${sg.form} · tempo original lento (aquí ${S.sgBpm} ppm)`;
+  $('sgAboutTxt').innerHTML=sg.about;$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`;
+  $('sgDn').onclick=()=>{S.sgBpm=Math.max(40,S.sgBpm-4);save();$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`};
+  $('sgUp').onclick=()=>{S.sgBpm=Math.min(120,S.sgBpm+4);save();$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`};
+  $('sgPlay').onclick=()=>SG.playing?sgStop():sgStart();sgIcon();tipBox('tipSg','song');renderSongStage()}
+function renderSongStage(){
+  const sg=curSong(),n=sg.seq.length;if(sgCur>=n)sgCur=0;const nx=(sgCur+1)%n,it=sg.seq[sgCur],nt=sg.seq[nx],mode=S.sgMode||'link';
+  // Compases
+  let bars=[],acc=[],bt=0;sg.seq.forEach((x,i)=>{acc.push(i);bt+=x.b;if(bt>=4){bars.push(acc);acc=[];bt=0}});if(acc.length)bars.push(acc);
+  $('sgTime').innerHTML=bars.map((B,k)=>`<div class="sg-bar"><span class="sg-bn">${k+1}</span>${B.map(i=>{const x=sg.seq[i],ch=sgChord(sg,x.c);return `<button type="button" class="sg-ch f${x.f}c${i===sgCur?' on':''}${i===nx&&SG.playing?' nx':''}${x.hold?' hold':''}" data-i="${i}" style="flex:${x.b}"><span class="rn">${x.hold?'·':x.g}</span><span class="cn">${x.hold?'respiro':sgName(ch)}</span></button>`}).join('')}</div>`).join('');
+  $('sgTime').onclick=e=>{const b=e.target.closest('.sg-ch');if(!b)return;sgCur=+b.dataset.i;if(SG.playing){sgStop();sgStart()}else{renderSongStage();const ac=audio();if(ac){unlock();strum(sgVo(sg,sg.seq[sgCur].c).notes,ac.currentTime+.05,.9,.03)}}};
+  // Profesor
+  const v=sgVo(sg,it.c),w=sgVo(sg,nt.c),FNL={T:'tónica · reposo',S:'subdominante · movimiento',D:'dominante · tensión'};
+  const tones=v.ch.tones.map(x=>`<span class="ch-t r${x.role}"><i>${x.lab}</i>${nn(x)}</span>`).join('');
+  $('sgTeach').innerHTML=`<div class="sg-now"><div class="sg-k">Ahora · compás ${bars.findIndex(B=>B.includes(sgCur))+1}</div><div class="sg-name">${sgName(v.ch)} <span class="sg-deg f${it.f}c">grado ${it.g}</span>${it.x?`<span class="sg-x">${it.x}</span>`:''}</div><div class="sg-tones">${tones}<span class="muted"> · ${FNL[it.f]}</span></div><p>${it.t}</p></div>
+   <div class="sg-next"><div class="sg-k">Prepara el siguiente → <b>${nt.hold?'respiro':sgName(w.ch)}</b> <span class="muted">${nt.hold?'':nt.g}</span></div><p>${sgPrep(sg,sgCur,nx)}</p></div>`;
+  // Mástil
+  let html='',leg='';const mutes=[0,1,2,3,4,5].filter(s=>v.frets[s]==null);
+  if(mode==='imp'){const sc=sg.scale,rt=ROOTS[sc.r],S5=sc.semis.map((x,i)=>Object.assign(spell(rt,x,sc.deg[i]),{lab:degLab(x,sc.deg[i])})),scPc=new Map(S5.map(x=>[x.pc,x])),chPc=new Map(v.ch.tones.map(x=>[x.pc,x])),nxPc=new Set(w.ch.tones.map(x=>x.pc)),notes=[];
+    for(let s=0;s<6;s++)for(let f=0;f<=4;f++){const pc=(OPEN[s]+f)%12,c=chPc.get(pc),x=scPc.get(pc);if(c)notes.push({s,f,t:c});else if(x)notes.push({s,f,t:x,cls:'scale',target:!nt.hold&&nxPc.has(pc)})}
+    const out=v.ch.tones.filter(x=>!scPc.has(x.pc)).map(x=>nn(x));
+    html=board({notes,win:[0,4]});
+    leg=`<span><i class="lg-ch"></i>Notas del ${sgName(v.ch)}: apoyos seguros</span><span><i class="lg-sc"></i>${sg.scale.name}: notas de paso</span>${nt.hold?'':`<span><i class="lg-tg"></i>Anillo: nota del ${sgName(w.ch)}, el siguiente</span>`}${out.length?`<span class="sg-warn">Fuera de la pentatónica: <b>${out.join(', ')}</b>. Sobre este acorde, apóyate en ellas.</span>`:''}`;
+  }else{const notes=[],moves=[],O=mode==='orn'?sgOrn(sg,it.c):[];
+    v.notes.forEach(x=>{const f2=w.frets[x.s];notes.push(Object.assign({},x,{common:!nt.hold&&f2===x.f}));if(!nt.hold&&f2!=null&&f2!==x.f)moves.push({s:x.s,from:x.f,to:f2})});
+    if(!nt.hold&&it.c!==nt.c)w.notes.forEach(x=>{if(v.frets[x.s]!==x.f)notes.unshift(Object.assign({},x,{cls:'ghost r'+(x.t?x.t.role:0)}))});
+    O.forEach(o=>notes.push({s:o.s,f:o.f,text:o.lab,cls:'orn',small:true}));
+    html=board({notes,moves:mode==='orn'?[]:moves,barre:v.barre,mutes,win:[0,4]});
+    leg=mode==='orn'?`<span><i class="lg-orn"></i>Adorno: martillea desde la nota del acorde a la 9ª o la 4ª y vuelve (hammer-on y pull-off)</span><span class="muted">Ejercicio de estilo, no la parte original</span>`:`<span><i class="lg-ghost"></i>Contorno: dónde van los dedos en el siguiente</span><span><i class="lg-com"></i>Anillo: nota que se queda</span><span class="muted">Los números indican cuántos trastes se mueve cada dedo</span>`}
+  $('sgBoard').innerHTML=html;$('sgLeg').innerHTML=leg;sgBeats()}
+
 /* ============ Truco del profe ============ */
 const TIPS={
+  song:['Antes de tocar con la base, practica solo el cambio difícil con «Solo este cambio» hasta que salga sin mirar.',
+    'Baja el tempo hasta que el cambio salga a tiempo, aunque sea muy lento. Luego sube de 4 en 4.',
+    'Mira las notas comunes (anillo): los dedos que no se mueven son tu ancla entre acordes.',
+    'Prepara el acorde siguiente en el último tiempo: el mástil parpadea justo cuando toca moverse.',
+    'En «Improvisar», empieza tocando solo notas del acorde (color) en el primer tiempo de cada compás. Luego añade las grises de paso.',
+    'Canta la nota más aguda de cada acorde mientras lo tocas: así oyes la melodía interna de la progresión.',
+    'En los adornos, toca suave y deja sonar el resto del acorde: el adorno es un brillo, no un solo.'],
   caged:['Las formas van siempre en el mismo orden, C-A-G-E-D, y luego vuelven a empezar: si sabes dónde está una, sabes cuál viene después.',
     'Busca primero la fundamental (rojo): en las formas de E y G está en la 6ª cuerda; en las de A y C, en la 5ª; en la de D, en la 4ª.',
     'Dos formas vecinas comparten notas: la parte aguda de una es la parte grave de la siguiente. Usa esas notas como puente.',
@@ -2781,14 +2949,15 @@ function legend(){
 function renderTab(){
   document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===S.tab);b.setAttribute('aria-selected',b.dataset.tab===S.tab)});
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.tab));
-  ({progresiones:renderProg,teoria:renderTheory,triadas:renderTri,caged:renderCaged,acordes:renderChords,arpegios:renderArp,escalas:renderScales,entrenar:renderDrill})[S.tab]();
+  if(S.tab!=='canciones')try{sgStop()}catch(e){}
+  ({canciones:renderSongs,progresiones:renderProg,teoria:renderTheory,triadas:renderTri,caged:renderCaged,acordes:renderChords,arpegios:renderArp,escalas:renderScales,entrenar:renderDrill})[S.tab]();
 }
 function renderPrefs(){
   seg($('prefLat'),[{v:false,l:'C D E'},{v:true,l:'Do Re Mi'}],S.lat,v=>{S.lat=v;save();renderPrefs();renderTab()},true);
   seg($('prefShow'),[{v:'int',l:'Intervalos'},{v:'note',l:'Notas'},{v:'both',l:'Ambos'},{v:'none',l:'Ninguna'}],S.show,v=>{S.show=v;save();renderPrefs();renderTab()},true);
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(!b)return;S.tab=b.dataset.tab;save();if(location.hash!=='#'+S.tab)history.replaceState(null,'','#'+S.tab);renderTab()};
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['progresiones','teoria','triadas','caged','acordes','arpegios','escalas','entrenar'].includes(h)){S.tab=h;renderTab()}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['progresiones','canciones','teoria','triadas','caged','acordes','arpegios','escalas','entrenar'].includes(h)){S.tab=h;renderTab()}});
 $('playBtn').onclick=()=>P.playing?stopPlay():startPlay();
 function mxDots(){const d=document.getElementById('mxDots');if(!d)return;d.innerHTML=[['tClick','Metrónomo'],['tGuitar','Guitarra'],['tBass','Bajo'],['tDrums','Batería']].map(([i,n])=>'<i class="'+($(i).checked?'on':'')+'" title="'+n+'"></i>').join('')}
 function renderSnd(){
@@ -2847,6 +3016,7 @@ let LAYOUT_PREF=(()=>{try{const v=JSON.parse(localStorage.getItem('diap:layout')
 const isPC=()=>document.documentElement.dataset.layout==='pc';
 // Qué va arriba (a todo el ancho), al mástil (izquierda), a la columna de lectura (derecha) y abajo
 const PC_SPLITS=[
+  {panel:()=>$('sgBoard').parentElement,top:['.bar','#sgMeta','#sgTime'],main:['#sgBoard','#sgLeg'],side:['#sgTeach','#tipSg','#sgAbout']},
   {panel:()=>$('pBoard').parentElement,top:['.bar.prow'],main:['.prow2','#pBoard','#pLine','#pInfo','#legend1','#pBoxes'],side:['#helpBox','#tipP'],sideh:'Cómo practicar'},
   {panel:()=>$('thBasic'),top:['.bar'],main:['#thGrid','#thBoard','#thInfo'],side:['#tipTh','#thConceptsBox'],open:['#thConceptsBox']},
   {panel:()=>$('csBoard').parentElement,top:['#csPick'],main:['#csSteps','#csBoard'],side:['#csIntro','#csTxt']},
@@ -3136,7 +3306,7 @@ $('tunBtn').onclick=()=>TU.open?tunClose():tunOpen();
 document.addEventListener('keydown',e=>{if(TU.open&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();tunClose()}},true);
 function sanitizeState(){
   const en=(k,l)=>{if(!l.includes(S[k]))S[k]=DEF[k]},int=(k,a,b)=>{if(!Number.isInteger(S[k])||S[k]<a||S[k]>b)S[k]=DEF[k]};
-  en('tab',['progresiones','teoria','triadas','caged','acordes','arpegios','escalas','entrenar']);
+  en('tab',['progresiones','canciones','teoria','triadas','caged','acordes','arpegios','escalas','entrenar']);
   en('pMode',['link','guide','arp','imp']);en('pVoice',['tri','d2','full']);en('pattern',['strum','pick']);
   en('show',['int','note','both','none']);en('slide',['all','marked','off']);en('dMode',['build','rec','ear','guide']);
   en('tQ',['maj','min','dim']);en('thMode',['maj','min']);if(!CH[S.cType])S.cType=DEF.cType;
@@ -3150,7 +3320,7 @@ function sanitizeState(){
   S.dQs=(Array.isArray(S.dQs)?S.dQs:[]).filter(q=>['maj','min','dim'].includes(q));if(!S.dQs.length)S.dQs=DEF.dQs;
   S.dSets=(Array.isArray(S.dSets)?S.dSets:[]).filter(x=>[0,1,2,3].includes(x));if(!S.dSets.length)S.dSets=DEF.dSets;
 }
-(function init(){try{sanitizeState()}catch(e){}const h=location.hash.slice(1);if(['progresiones','teoria','triadas','caged','acordes','arpegios','escalas','entrenar'].includes(h))S.tab=h;renderPrefs();legend();playIcon();renderTab()})();
+(function init(){try{sanitizeState()}catch(e){}const h=location.hash.slice(1);if(['progresiones','canciones','teoria','triadas','caged','acordes','arpegios','escalas','entrenar'].includes(h))S.tab=h;renderPrefs();legend();playIcon();renderTab()})();
 </script>
 
 <script>(()=>{const b=document.getElementById('mixBtn'),m=document.getElementById('mixer');if(!b||!m)return;const t=b.closest('.transport');
