@@ -648,6 +648,25 @@ html[data-layout="ipad"] .pboxes{grid-template-columns:repeat(auto-fill,minmax(1
 
 html[data-layout="ipad"] .cb-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;gap:8px!important}
 html[data-layout="ipad"] .ac-row .cb-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;grid-auto-flow:row}
+
+/* CAGED */
+.cgw{stroke-width:1.6;stroke-dasharray:5 4;fill-opacity:.09;stroke-opacity:.9}
+.cgw.on{fill-opacity:.16;stroke-dasharray:none}
+.cgw-C{--cg:#e3962d} .cgw-A{--cg:#1aa3a3} .cgw-G{--cg:#d0509a} .cgw-E{--cg:#8a6cf0} .cgw-D{--cg:#9aa52a}
+rect.cgw{fill:var(--cg);stroke:var(--cg)}
+.cgb rect{fill:var(--cg)} .cgb text{fill:#fff;font:700 12.5px var(--body);text-anchor:middle;dominant-baseline:central}
+.cgk{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 4px;border-radius:6px;background:var(--cg);color:#fff;font-weight:700;font-size:12.5px}
+.cg-info p{margin:4px 0 8px;line-height:1.5}
+.cg-info small{color:var(--muted)}
+.cg-info .btn,.cg-quiz .btn{margin-right:8px}
+.cg-nav{display:flex;flex-wrap:wrap;gap:8px}
+.cg-leg{color:var(--muted);font-size:13px}
+.cg-cards{margin-top:12px}
+.cg-ans{margin:10px 0}
+.cg-ans .chip.ok{background:var(--ok,#2e9b57);color:#fff;border-color:transparent}
+.cg-ans .chip.bad{background:var(--bad,#c4402a);color:#fff;border-color:transparent}
+.cg-fb{font-size:15px} .cg-fb.ok b{color:var(--ok,#2e9b57)}
+.cg-score{margin-left:10px;color:var(--muted)}
 </style>
 
 <div class="wrap">
@@ -660,6 +679,7 @@ html[data-layout="ipad"] .ac-row .cb-grid{grid-template-columns:repeat(auto-fill
     <button role="tab" data-tab="progresiones"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V8M9 18V5M14 18v-7M19 18V9"/></svg><span>Progresiones</span></button>
     <button role="tab" data-tab="teoria"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Teoría</span></button>
     <button role="tab" data-tab="triadas"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 20 19H4z"/></svg><span>Triadas</span></button>
+    <button role="tab" data-tab="caged"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="6" height="12" rx="1.5"/><rect x="9" y="6" width="6" height="12" rx="1.5"/><rect x="15.5" y="6" width="6" height="12" rx="1.5"/></svg><span>CAGED</span></button>
     <button role="tab" data-tab="acordes"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M5 9h14M5 14h14M10 4v16M14 4v16"/></svg><span>Acordes</span></button>
     <button role="tab" data-tab="arpegios"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/></svg><span>Arpegios</span></button>
     <button role="tab" data-tab="escalas"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><span>Escalas</span></button>
@@ -794,6 +814,27 @@ html[data-layout="ipad"] .ac-row .cb-grid{grid-template-columns:repeat(auto-fill
   </div>
 </section>
 
+<!-- CAGED -->
+<section class="view" id="v-caged">
+  <div class="panel">
+    <div class="bar">
+      <div class="grp"><span class="lbl">Acorde</span><div class="chips" id="gRoot"></div></div>
+      <div class="grp"><span class="lbl">Tipo</span><div class="chips" id="gQ"></div></div>
+    </div>
+    <div class="bar">
+      <div class="grp"><span class="lbl">Ver</span><div class="chips" id="gMode"></div></div>
+      <div class="grp" id="gShapeGrp"><span class="lbl">Forma</span><div class="chips" id="gShape"></div></div>
+      <div class="grp" id="gShowGrp"><span class="lbl">Mostrar</span><div class="chips" id="gShow"></div></div>
+    </div>
+    <div class="cg-info" id="gInfo"></div>
+    <div class="fbwrap" id="gBoard"></div>
+    <div class="cg-quiz" id="gQuiz" hidden></div>
+    <div class="cb-grid cg-cards" id="gCards"></div>
+    <div class="tipbox" id="tipG"></div>
+    <details class="helpd"><summary>? Ayuda</summary><p class="tip"><b>CAGED</b> son las cinco formas de acorde abierto que ya conoces (<b>C, A, G, E y D</b>) llevadas a cualquier traste. Cualquier acorde se puede tocar con esas cinco formas, y en el mástil aparecen <b>siempre en ese orden</b>, una detrás de otra: C → A → G → E → D → y vuelta a C, doce trastes más arriba. Dos formas vecinas comparten notas, así que el mástil deja de ser cinco cajas sueltas y se convierte en un mapa continuo.</p><p class="tip">Cómo estudiarlo: 1) elige un acorde y mira las cinco formas; 2) pasa a «Una a una» y localiza la fundamental (rojo) de cada forma; 3) toca el mismo acorde subiendo por el mástil en las cinco formas; 4) cambia a «Pentatónica» o «Escala» para ver qué notas rodean cada forma; 5) ponte a prueba en «Adivina la forma».</p></details>
+  </div>
+</section>
+
 <!-- ACORDES -->
 <section class="view" id="v-acordes">
   <div class="panel">
@@ -892,7 +933,7 @@ html[data-layout="ipad"] .ac-row .cb-grid{grid-template-columns:repeat(auto-fill
 const store={get(k,d){try{const v=localStorage.getItem('diap:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
              set(k,v){try{localStorage.setItem('diap:'+k,JSON.stringify(v))}catch(e){}}};
 const DEF={tab:'progresiones',lat:false,show:'int',slide:'all',
-  tRoot:0,tQ:'maj',tSet:3,tInv:'all',
+  tRoot:0,tQ:'maj',tSet:3,tInv:'all',gRoot:0,gQ:'maj',gMode:'all',gShape:'C',gShow:'chord',
   aRoot:7,aQ:'maj',aShape:0,
   drums:true,drumStyle:'auto',cRoot:0,cType:'dom7',cSet4:2,pVoice:'tri',pSet4:2,pLevel:0,pId:'pop',keyMaj:7,keyMin:9,pMode:'link',pSet:3,pPos:2,pScale:0,bpm:72,pattern:'strum',click:true,guitar:true,bass:true,
   thKey:7,thMode:'maj',thDeg:4,
@@ -1006,6 +1047,7 @@ function board(o){
   h+=`<rect x="${NUT}" y="${TOP-15}" width="${END-NUT}" height="${5*SP+30}" rx="4" class="wood"/>`;
   (o.lanes||[]).forEach(s=>{h+=`<rect class="lane" x="${NUT}" y="${sy(s)-SP/2+3}" width="${END-NUT}" height="${SP-6}" rx="5"/><text class="lane-t" x="${NUT-30}" y="${sy(s)+4}">${6-s}ª</text>`});
   if(o.win){const[a,b]=o.win;const x1=a<=0?NUT-50:fx(a-1)+2,x2=fx(Math.min(b,FR))-2;h+=`<rect x="${x1}" y="${TOP-21}" width="${x2-x1}" height="${5*SP+42}" rx="8" class="win"/>`}
+  (o.wins||[]).forEach((w,i)=>{const x1=w.a<=0?NUT-50:fx(w.a-1)+2,x2=fx(Math.min(w.b,FR))-2,dy=i%2?5:0;h+=`<rect x="${x1}" y="${TOP-21+dy}" width="${x2-x1}" height="${5*SP+42-2*dy}" rx="8" class="cgw cgw-${w.L}${w.on?' on':''}"/>`});
   [3,5,7,9,15].forEach(n=>h+=`<circle cx="${nx(n)}" cy="${TOP+2.5*SP}" r="6" class="inlay"/>`);
   h+=`<circle cx="${nx(12)}" cy="${TOP+1.5*SP}" r="6" class="inlay"/><circle cx="${nx(12)}" cy="${TOP+3.5*SP}" r="6" class="inlay"/>`;
   for(let n=1;n<=FR;n++)h+=`<line x1="${fx(n)}" y1="${TOP-15}" x2="${fx(n)}" y2="${TOP+5*SP+15}" class="fret"/>`;
@@ -1037,6 +1079,7 @@ function board(o){
     h+=`<rect x="${lx-17}" y="${ly-8}" width="34" height="16" rx="4" fill="#1d140f" opacity=".9"/><text class="mvt" x="${lx}" y="${ly+4}">${t}</text>`;
   });
   (o.tags||[]).forEach(t=>h+=`<text class="tag" x="${t.x}" y="${TOP-24}">${t.text}</text>`);
+  (o.wins||[]).forEach(w=>{if(!w.label)return;const x1=w.a<=0?NUT-50:fx(w.a-1)+2,x2=fx(Math.min(w.b,FR))-2,cx=(x1+x2)/2;h+=`<g class="cgb cgw-${w.L}"><rect x="${cx-12}" y="${TOP-40}" width="24" height="19" rx="6"/><text x="${cx}" y="${TOP-30.5}">${w.label}</text></g>`});
   if(o.hit)for(let s=0;s<6;s++)for(let f=0;f<=FR;f++){const x1=f===0?NUT-50:fx(f-1),x2=f===0?NUT-4:fx(f);h+=`<rect class="hit" data-s="${s}" data-f="${f}" x="${x1}" y="${sy(s)-SP/2}" width="${x2-x1}" height="${SP}"/>`}
   return h+'</svg>';
 }
@@ -2170,6 +2213,12 @@ function bindFretRange(){const el=$('sRng');if(!el)return;
 
 /* ============ Truco del profe ============ */
 const TIPS={
+  caged:['Las formas van siempre en el mismo orden, C-A-G-E-D, y luego vuelven a empezar: si sabes dónde está una, sabes cuál viene después.',
+    'Busca primero la fundamental (rojo): en las formas de E y G está en la 6ª cuerda; en las de A y C, en la 5ª; en la de D, en la 4ª.',
+    'Dos formas vecinas comparten notas: la parte aguda de una es la parte grave de la siguiente. Usa esas notas como puente.',
+    'No hace falta tocar las seis cuerdas: con tres o cuatro notas de la forma ya tienes el acorde, y suena más limpio.',
+    'Toca el mismo acorde en las cinco formas subiendo por el mástil sin parar. Después, bajando. Luego cambia de acorde.',
+    'Para improvisar, apunta a las notas de colores (las del acorde) dentro de la escala gris de la misma forma.'],
   link:['Antes de cada cambio, di en voz alta el acorde siguiente: la cabeza tiene que ir un compás por delante de los dedos.',
     'Deja apoyados los dedos que no cambian: las notas comunes (anillo blanco) son tu ancla.',
     'Practica solo el cambio, no la canción: dos acordes en bucle hasta que salga sin mirar.',
@@ -2354,6 +2403,86 @@ function renderTri(){
    `<div class="inv"><div><b>${cname(ch)}</b><br><span>Las tres inversiones seguidas · ${setName(S.tSet)}</span></div><button class="btn" data-inv="all">▶ Oír subiendo por el mástil</button></div>`;
   $('tInvList').onclick=e=>{const b=e.target.closest('button[data-inv]');if(!b)return;const ac=audio();if(!ac)return;let t=ac.currentTime+.03;
     if(b.dataset.inv==='all'){vs.forEach(v=>{strum(v.notes,t,.85);t+=.6})}else{const v=vs.filter(x=>x.inv===+b.dataset.inv).reduce((a,x)=>!a||Math.abs(avg(x.frets)-6)<Math.abs(avg(a.frets)-6)?x:a,null);if(v){strum(v.notes,t,.9)}}};
+}
+
+/* ============ CAGED ============ */
+// Formas abiertas (6ª→1ª; null = cuerda que no se toca) y nota de la que parten. Al subir k trastes, la cejilla sustituye a la cejuela.
+const CG_ORD=['C','A','G','E','D'];
+const CAGED={
+  maj:{C:{fr:[null,3,2,0,1,0],pc:0},A:{fr:[null,0,2,2,2,0],pc:9},G:{fr:[3,2,0,0,0,3],pc:7},E:{fr:[0,2,2,1,0,0],pc:4},D:{fr:[null,null,0,2,3,2],pc:2}},
+  min:{C:{fr:[null,3,1,0,1,null],pc:0},A:{fr:[null,0,2,2,1,0],pc:9},G:{fr:[3,1,0,0,3,3],pc:7},E:{fr:[0,2,2,0,0,0],pc:4},D:{fr:[null,null,0,2,3,1],pc:2}}
+};
+const CG_HINT={C:'la fundamental la pisa el dedo anular en la 5ª cuerda',A:'la cejilla del índice coge la fundamental en la 5ª cuerda',G:'la forma más abierta: casi siempre se toca solo una parte',E:'la cejilla clásica, con la fundamental en la 6ª cuerda',D:'acorde agudo en las cuatro primeras cuerdas'};
+const cgLabel=L=>S.lat?{C:'Do',A:'La',G:'Sol',E:'Mi',D:'Re'}[L]:L;
+const strName=s=>(6-s)+'ª';
+function cgInst(root,q){
+  const out=[];
+  CG_ORD.forEach(L=>{const sh=CAGED[q][L],k0=((root.pc-sh.pc)%12+12)%12;
+    for(let k=k0;k<=FR;k+=12){const fr=sh.fr.map(f=>f==null?null:f+k),pl=fr.filter(f=>f!=null);if(Math.max(...pl)>FR)continue;
+      out.push({L,k,fr,mn:Math.min(...pl),mx:Math.max(...pl)})}});
+  return out.sort((a,b)=>a.mn-b.mn||a.mx-b.mx);
+}
+function cgNotes(v,ch){return v.fr.map((f,s)=>f==null?null:{s,f,t:ch.tones.find(t=>t.pc===(OPEN[s]+f)%12)}).filter(Boolean)}
+function cgRootStr(v,ch){return v.fr.map((f,s)=>f!=null&&(OPEN[s]+f)%12===ch.root.pc?strName(s):null).filter(Boolean)}
+const joinY=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+let CGQ=null,CGSC={ok:0,n:0};
+function renderCaged(){
+  tipBox('tipG','caged');
+  seg($('gRoot'),rootOpts(ROOTS),S.gRoot,v=>{S.gRoot=v;save();renderCaged()});
+  seg($('gQ'),[{v:'maj',l:'Mayor'},{v:'min',l:'Menor'}],S.gQ,v=>{S.gQ=v;save();CGQ=null;renderCaged()});
+  seg($('gMode'),[{v:'all',l:'Las 5 formas'},{v:'one',l:'Una a una'},{v:'quiz',l:'Adivina la forma'}],S.gMode,v=>{S.gMode=v;save();CGQ=null;renderCaged()},true);
+  const one=S.gMode==='one',quiz=S.gMode==='quiz';
+  $('gShapeGrp').hidden=!one;$('gShowGrp').hidden=!one;$('gQuiz').hidden=!quiz;$('gCards').hidden=quiz;
+  $('gRoot').closest('.grp').hidden=quiz;
+  if(quiz)return renderCgQuiz();
+  const ch=chord(ROOTS[S.gRoot],S.gQ),all=cgInst(ch.root,S.gQ),name=cname(ch);
+  seg($('gShape'),CG_ORD.map(L=>({v:L,l:cgLabel(L)})),S.gShape,v=>{S.gShape=v;save();renderCaged();cgPlay(S.gShape)});
+  seg($('gShow'),[{v:'chord',l:'Acorde'},{v:'arp',l:'Arpegio'},{v:'pent',l:'Pentatónica'},{v:'scale',l:'Escala'}],S.gShow,v=>{S.gShow=v;save();renderCaged()},true);
+  // una forma de cada letra para las tarjetas (la más grave)
+  const first={};all.forEach(v=>{if(!first[v.L])first[v.L]=v});
+  const order=all.filter(v=>first[v.L]===v);
+  if(!one){
+    const notes=[],seen=new Set();all.forEach(v=>cgNotes(v,ch).forEach(n=>{const k=n.s+':'+n.f;if(!seen.has(k)){seen.add(k);notes.push(n)}}));
+    $('gBoard').innerHTML=board({notes,wins:all.map(v=>({a:v.mn,b:v.mx,L:v.L,label:cgLabel(v.L)}))});
+    $('gInfo').innerHTML=`<p><b>${name}</b> en las cinco formas, de grave a agudo: ${all.map(v=>`<span class="cgk cgw-${v.L}">${cgLabel(v.L)}</span> <small>${v.mn}–${v.mx}</small>`).join(' → ')}</p><button type="button" class="btn" id="gPlayAll">▶ Oír subiendo por el mástil</button>`;
+    $('gPlayAll').onclick=()=>{const ac=audio();if(!ac)return;let t=ac.currentTime+.05;all.forEach(v=>{strum(cgNotes(v,ch),t,.85);t+=.75})};
+  }else{
+    const v=first[S.gShape]||all[0],i=all.indexOf(v),prev=all[i-1]||null,next=all[i+1]||null;
+    const lo=v.mn,hi=S.gShow==='chord'||S.gShow==='arp'?v.mx:Math.max(v.mx,v.mn+3),inW=f=>f>=lo&&f<=hi;
+    const shapeKeys=new Set(cgNotes(v,ch).map(n=>n.s+':'+n.f)),notes=[];
+    let scale=null;if(S.gShow==='pent'||S.gShow==='scale'){const key=S.gShow==='pent'?(S.gQ==='maj'?'majP':'minP'):(S.gQ==='maj'?'maj':'aeo');scale=scaleSet(S.gRoot,key)}
+    for(let s=0;s<6;s++)for(let f=0;f<=FR;f++){const pc=(OPEN[s]+f)%12,t=ch.tones.find(x=>x.pc===pc),k=s+':'+f;
+      if(S.gShow==='chord'){if(shapeKeys.has(k))notes.push({s,f,t});else if(t&&!(f===0&&v.fr[s]==null))notes.push({s,f,t,cls:'r'+t.role+' dim',small:true})}
+      else if(inW(f)){if(t)notes.push({s,f,t,common:shapeKeys.has(k)});else if(scale){const sc=scale.find(x=>x.pc===pc);if(sc)notes.push({s,f,cls:'scale',small:true,text:S.show==='note'?nn(sc):S.show==='none'?'':S.show==='both'?sc.lab:sc.lab})}}
+      else if(t)notes.push({s,f,t,cls:'r'+t.role+' dim',small:true})}
+    const bar=v.fr.map((f,s)=>f===v.k&&v.k>0?s:-1).filter(s=>s>=0);
+    $('gBoard').innerHTML=board({notes,wins:[{a:lo,b:hi,L:v.L,on:true,label:cgLabel(v.L)}],mutes:S.gShow==='chord'?v.fr.map((f,s)=>f==null?s:-1).filter(s=>s>=0):[],barre:S.gShow==='chord'&&bar.length>=2?{f:v.k,s1:bar[0],s2:bar[bar.length-1]}:null});
+    const rs=cgRootStr(v,ch);
+    $('gInfo').innerHTML=`<p><span class="cgk cgw-${v.L}">${cgLabel(v.L)}</span> <b>Forma de ${cgLabel(v.L)}</b> para ${name} · trastes ${v.mn}–${v.mx}${v.k>0?(v.L==='E'||v.L==='A'?' · cejilla en el '+v.k:' · índice en el traste '+v.k):' · con cuerdas al aire'} · fundamental en ${joinY(rs)} · ${CG_HINT[v.L]}.</p>`+
+      `<p class="cg-nav">${prev?`<button type="button" class="btn" data-go="${prev.L}">‹ ${cgLabel(prev.L)} (más grave)</button>`:''}<button type="button" class="btn" id="gPlayOne">▶ Oír</button>${next?`<button type="button" class="btn" data-go="${next.L}">${cgLabel(next.L)} (más aguda) ›</button>`:''}</p>`+
+      (S.gShow==='chord'?'':`<p class="cg-leg">${S.gShow==='arp'?'Todas las notas del acorde dentro de la forma; las del anillo blanco son las de la forma de acorde.':'Colores: notas del acorde. Gris: el resto de la '+(S.gShow==='pent'?'pentatónica':'escala')+'. Así ves a qué notas apuntar al improvisar.'}</p>`);
+    $('gPlayOne').onclick=()=>cgPlay(v.L);
+    $('gInfo').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.gShape=b.dataset.go;save();renderCaged();cgPlay(S.gShape)});
+  }
+  $('gCards').innerHTML=order.map(v=>`<div class="cb-card cg-card${one&&v.L===S.gShape?' on':''}" data-l="${v.L}" role="button" tabindex="0" aria-label="Forma de ${cgLabel(v.L)}, trastes ${v.mn} a ${v.mx}">${chordBox(ch,v.fr,{title:'Forma de '+cgLabel(v.L)})}</div>`).join('');
+  $('gCards').onclick=e=>{const c=e.target.closest('[data-l]');if(!c)return;S.gShape=c.dataset.l;if(S.gMode!=='one')S.gMode='one';save();renderCaged();cgPlay(S.gShape)};
+}
+function cgPlay(L){const ch=chord(ROOTS[S.gRoot],S.gQ),v=cgInst(ch.root,S.gQ).find(x=>x.L===L);const ac=audio();if(!ac||!v)return;strum(cgNotes(v,ch),ac.currentTime+.04,.9)}
+// Pregunta nueva: tono al azar y una forma movida (con cejilla); evita repetir la misma letra seguida
+function cgNewQ(q,prevL){let n,i=0;do{const r=rnd(12);n={r,v:pick(cgInst(ROOTS[r],q).filter(x=>x.k>0)),ans:null}}while(n.v.L===prevL&&++i<20);return n}
+function renderCgQuiz(){
+  const q=S.gQ;
+  if(!CGQ)CGQ=cgNewQ(q,null);
+  const ch=chord(ROOTS[CGQ.r],q),v=CGQ.v,done=CGQ.ans!=null,ok=done&&CGQ.ans===v.L;
+  const notes=cgNotes(v,ch).map(n=>done?n:Object.assign(n,{text:n.t.role===0?'R':''}));
+  const bar=v.fr.map((f,s)=>f===v.k?s:-1).filter(s=>s>=0);
+  $('gBoard').innerHTML=board({notes,mutes:v.fr.map((f,s)=>f==null?s:-1).filter(s=>s>=0),barre:bar.length>=2?{f:v.k,s1:bar[0],s2:bar[bar.length-1]}:null,wins:done?[{a:v.mn,b:v.mx,L:v.L,on:true,label:cgLabel(v.L)}]:[]});
+  $('gInfo').innerHTML=`<p><b>¿Qué forma CAGED es?</b> Fíjate en qué cuerdas está la fundamental (R) y en el dibujo de la mano. ${CGSC.n?`<span class="cg-score">Aciertos: ${CGSC.ok} de ${CGSC.n}</span>`:''}</p>`;
+  $('gQuiz').innerHTML=`<div class="chips cg-ans">${CG_ORD.map(L=>`<button type="button" class="chip${done&&L===v.L?' ok':''}${done&&L===CGQ.ans&&!ok?' bad':''}" data-a="${L}"${done?' disabled':''}>Forma de ${cgLabel(L)}</button>`).join('')}</div>`+
+    (done?`<p class="cg-fb ${ok?'ok':'bad'}">${ok?'¡Bien!':'No.'} Es la <b>forma de ${cgLabel(v.L)}</b>: ${cname(ch)} con ${v.L==='E'||v.L==='A'?'cejilla en el traste '+v.k:'el índice en el traste '+v.k}, fundamental en ${joinY(cgRootStr(v,ch))}.</p><button type="button" class="btn" id="gNextQ">Otra ›</button>`:'<button type="button" class="btn" id="gHearQ">▶ Oír</button>');
+  $('gQuiz').onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!CGQ.ans){CGQ.ans=b.dataset.a;CGSC.n++;if(CGQ.ans===v.L)CGSC.ok++;renderCgQuiz()}
+    if(e.target.closest('#gNextQ')){CGQ=cgNewQ(q,v.L);renderCgQuiz();const ac=audio();if(ac)strum(cgNotes(CGQ.v,chord(ROOTS[CGQ.r],q)),ac.currentTime+.05,.85)}
+    if(e.target.closest('#gHearQ')){const ac=audio();if(ac)strum(cgNotes(v,ch),ac.currentTime+.04,.9)}};
 }
 
 /* ============ Arpegios ============ */
@@ -2551,7 +2680,7 @@ function legend(){
 function renderTab(){
   document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===S.tab);b.setAttribute('aria-selected',b.dataset.tab===S.tab)});
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.tab));
-  ({progresiones:renderProg,teoria:renderTheory,triadas:renderTri,acordes:renderChords,arpegios:renderArp,escalas:renderScales,entrenar:renderDrill})[S.tab]();
+  ({progresiones:renderProg,teoria:renderTheory,triadas:renderTri,caged:renderCaged,acordes:renderChords,arpegios:renderArp,escalas:renderScales,entrenar:renderDrill})[S.tab]();
 }
 function renderPrefs(){
   seg($('prefLat'),[{v:false,l:'C D E'},{v:true,l:'Do Re Mi'}],S.lat,v=>{S.lat=v;save();renderPrefs();renderTab()},true);
@@ -2618,6 +2747,7 @@ const PC_SPLITS=[
   {panel:()=>$('thBasic'),top:['.bar'],main:['#thGrid','#thBoard','#thInfo'],side:['#tipTh','#thConceptsBox'],open:['#thConceptsBox']},
   {panel:()=>$('csBoard').parentElement,top:['#csPick'],main:['#csSteps','#csBoard'],side:['#csIntro','#csTxt']},
   {panel:()=>$('tBoard').parentElement,top:['.bar'],main:['#tBoard'],side:['#tInvList','#tipT','.helpd'],open:['.helpd']},
+  {panel:()=>$('gBoard').parentElement,top:['.bar'],main:['#gInfo','#gBoard','#gQuiz','#gCards'],side:['#tipG','.helpd'],open:['.helpd']},
   {panel:()=>$('cBoard').parentElement,top:['.bar'],main:['#cBoard','.ac-row'],side:['#cInfo','#tipC','.helpd'],open:['.helpd']},
   {panel:()=>$('aBoard').parentElement,top:['.bar'],main:['#aBoard'],side:['.info-row','#tipA','.helpd'],open:['.helpd']},
   {panel:()=>$('sBoard').parentElement,top:['.bar'],main:['#sBoard','.s-top'],side:[]},
