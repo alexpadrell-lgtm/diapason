@@ -745,6 +745,7 @@ html[data-layout="ipad"] .tabs{overflow:visible;flex-wrap:wrap}
 @media (max-width:1199px){.sg-time{grid-template-columns:repeat(5,minmax(0,1fr))}.sg-teach{grid-template-columns:1fr}}
 html[data-layout="pc"] .sg-teach{grid-template-columns:1fr}
 @media (max-width:700px){.sg-time{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sg-yt{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 10px}.sg-yt a.chip{text-decoration:none;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:var(--tap,44px)}.sg-yt .muted{font-size:12.5px}
 </style>
 
 <div class="wrap">
@@ -846,6 +847,7 @@ html[data-layout="pc"] .sg-teach{grid-template-columns:1fr}
       <div class="grp"><span class="lbl">Practicar</span><div class="chips" id="sgLoop"></div></div>
     </div>
     <p class="sg-meta" id="sgMeta"></p>
+    <div class="sg-yt" id="sgYt"></div>
     <div class="sg-time" id="sgTime" aria-label="Compases de la canción"></div>
     <div class="sg-teach" id="sgTeach"></div>
     <div class="fbwrap" id="sgBoard"></div>
@@ -2371,6 +2373,7 @@ function bindFretRange(){const el=$('sRng');if(!el)return;
 /* ============ Canciones: armonía y análisis (sin transcripciones ni letras) ============ */
 // fr: trastes de 6ª a 1ª (null = no suena). r: índice en ROOTS. q: tipo en CH.
 const SONGS=[{id:'littlewing',title:'Little Wing',artist:'Jimi Hendrix',year:1967,album:'Axis: Bold as Love',bpm:70,
+  yt:[{l:'▶ Escuchar la original',q:'Jimi Hendrix Little Wing official audio'},{l:'▶ Clases: dónde se toca en el mástil',q:'Little Wing Hendrix guitar lesson intro'},{l:'▶ Clases en español',q:'Little Wing Hendrix clase guitarra tutorial español'}],
   key:'Mi menor (con color de Sol mayor)',form:'10 compases en 4/4 que se repiten, sin puente',
   about:`<p><b>Forma.</b> Una sola secuencia de 10 compases en 4/4, lenta, que se repite en toda la canción: Em | G | Am | Em | Bm B♭ | Am C | G Fadd9 | C | D | (respiro).</p>
 <p><b>Tonalidad.</b> El centro es Mi menor: empieza y vuelve siempre a Em. Pero usa los mismos acordes que Sol mayor, y por eso hay quien la lee en Sol (el final C – D – Em sería IV – V – vi, una cadencia rota). Las dos lecturas comparten armadura; cambia qué acorde oyes como casa.</p>
@@ -2443,7 +2446,8 @@ function renderSongs(){
   seg($('sgInst'),[{v:'guitar',l:'Guitarra'},{v:'bass',l:'Bajo'},{v:'drums',l:'Batería'},{v:'click',l:'Metrónomo'}].map(o=>Object.assign(o,{l:(S[o.v]?'✓ ':'')+o.l})),null,v=>{S[v]=!S[v];save();renderSongs()},true);
   $('sgInst').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',!!S[['guitar','bass','drums','click'][i]]));
   $('sgMeta').innerHTML=`<b>${sg.artist}</b> · ${sg.year} · ${sg.album} — ${sg.key} · ${sg.form} · tempo original lento (aquí ${S.sgBpm} ppm)`;
-  $('sgAboutTxt').innerHTML=sg.about;$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`;
+  $('sgAboutTxt').innerHTML=sg.about;
+  $('sgYt').innerHTML=(sg.yt||[]).map(y=>`<a class="chip" href="https://www.youtube.com/results?search_query=${encodeURIComponent(y.q)}" target="_blank" rel="noopener">${y.l}</a>`).join('')+'<span class="muted">Se abren en YouTube. Fíjate en la mano izquierda: ahí ves en qué zona del mástil se toca cada acorde.</span>';$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`;
   $('sgDn').onclick=()=>{S.sgBpm=Math.max(40,S.sgBpm-4);save();$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`};
   $('sgUp').onclick=()=>{S.sgBpm=Math.min(120,S.sgBpm+4);save();$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`};
   $('sgPlay').onclick=()=>SG.playing?sgStop():sgStart();sgIcon();tipBox('tipSg','song');renderSongStage()}
