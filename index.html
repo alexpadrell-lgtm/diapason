@@ -719,7 +719,7 @@ html[data-layout="ipad"] .tabs{overflow:visible;flex-wrap:wrap}
 .sg-meta b{color:var(--ink)}
 .sg-time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .sg-bar{position:relative;display:flex;gap:4px;padding:16px 4px 4px;border-left:2px solid var(--line);background:color-mix(in srgb,var(--panel2) 55%,transparent);border-radius:4px 10px 10px 4px}
-.sg-bn{position:absolute;top:2px;left:6px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sg-bn{position:absolute;top:2px;left:6px;white-space:nowrap;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sg-ch{min-width:0;min-height:var(--tap,44px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid var(--line);border-top:4px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);padding:3px 2px;cursor:pointer}
 .sg-ch.fTc{border-top-color:var(--fT)}.sg-ch.fSc{border-top-color:var(--fS)}.sg-ch.fDc{border-top-color:var(--fD)}
 .sg-ch .rn{font-size:11px;color:var(--muted);line-height:1}.sg-ch .cn{font-weight:800;font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -2377,6 +2377,7 @@ function bindFretRange(){const el=$('sRng');if(!el)return;
 // fr: trastes de 6ª a 1ª (null = no suena). r: índice en ROOTS. q: tipo en CH.
 const SONGS=[{id:'littlewing',title:'Little Wing',artist:'Jimi Hendrix',year:1967,album:'Axis: Bold as Love',bpm:71,tuneEb:1,
   yt:[{l:'▶ Escuchar la original',q:'Jimi Hendrix Little Wing official audio'},{l:'▶ Clases: dónde se toca en el mástil',q:'Little Wing Hendrix guitar lesson intro'},{l:'▶ Clases en español',q:'Little Wing Hendrix clase guitarra tutorial español'}],
+  tempoTxt:'tempo de la grabación ≈ 71 ppm (las fuentes dan entre 64 y 71)',drum:'ballad',
   key:'Mi menor (con color de Sol mayor)',form:'10 compases en 4/4 que se repiten, sin puente',
   about:`<p><b>Forma.</b> Una sola secuencia de 10 compases en 4/4, lenta, que se repite en toda la canción: Em | G | Am | Em | Bm B♭ | Am C | G Fadd9 | C | D | (respiro).</p>
 <p><b>Tonalidad.</b> El centro es Mi menor: empieza y vuelve siempre a Em. Pero usa los mismos acordes que Sol mayor, y por eso hay quien la lee en Sol (el final C – D – Em sería IV – V – vi, una cadencia rota). Las dos lecturas comparten armadura; cambia qué acorde oyes como casa.</p>
@@ -2406,7 +2407,51 @@ const SONGS=[{id:'littlewing',title:'Little Wing',artist:'Jimi Hendrix',year:196
    {c:'C',b:4,g:'♭VI',f:'S',t:'Reposo momentáneo en Do: cierra el I – V – IV – I de Do. Desde aquí arranca la cadencia final.'},
    {c:'D',b:4,g:'♭VII',f:'D',t:'♭VII → i: la cadencia del rock en menor, sin sensible. C – D – Em es ♭VI – ♭VII – i. Leído en Sol mayor sería IV – V – vi, una cadencia rota.'},
    {c:'D',b:4,g:'♭VII',f:'D',hold:true,t:'Compás de respiro: deja sonar el Re y prepara la vuelta a Em. Aquí es donde más se adorna en este estilo.'}
-  ]}];
+  ]} ,{id:'heyjoe',title:'Hey Joe',artist:'The Jimi Hendrix Experience',year:1966,album:'single (en Are You Experienced, edición de EE. UU.)',bpm:86,drum:'rock',cols:4,
+  tempoTxt:'tempo de la grabación ≈ 86 ppm (las fuentes dan entre 80 y 88)',key:'Mi (mayor con sabor a blues)',form:'4 compases que se repiten toda la canción',
+  yt:[{l:'▶ Escuchar la original',q:'Jimi Hendrix Experience Hey Joe official audio'},{l:'▶ Clases de guitarra',q:'Hey Joe Hendrix guitar lesson chords'},{l:'▶ Clases en español',q:'Hey Joe Hendrix clase guitarra tutorial español'}],
+  about:`<p><b>Forma.</b> Cuatro compases que se repiten durante toda la canción: | C G | D A | E | E |.</p>
+<p><b>La idea.</b> Cada acorde está una quinta justa por encima del anterior: C → G → D → A → E. Es el círculo de quintas recorrido al revés, y por eso cada cambio suena como un paso hacia el siguiente hasta llegar a Mi, la casa.</p>
+<p><b>Por qué es buena para aprender.</b> Son cinco acordes abiertos de los primeros que se aprenden, con un cambio cada dos tiempos: entrena la rapidez de los cambios. Y sobre el Mi puedes probar tus primeros rellenos con la pentatónica de Mi menor, el sonido del blues-rock.</p>
+<p><b>Autoría.</b> La canción no es de Hendrix: es de Billy Roberts y la grabaron antes otros grupos. La versión lenta de Hendrix de 1966 es la más famosa.</p>
+<p class="muted">Aquí tienes la armonía, el análisis y ejercicios propios. La parte de guitarra exacta y la letra no se incluyen porque tienen derechos de autor.</p>`,
+  C:{C:{r:0,q:'maj',fr:[null,3,2,0,1,0]},G:{r:7,q:'maj',fr:[3,2,0,0,0,3]},D:{r:2,q:'maj',fr:[null,null,0,2,3,2]},A:{r:9,q:'maj',fr:[null,0,2,2,2,0]},E:{r:4,q:'maj',fr:[0,2,2,1,0,0]}},
+  scale:{r:4,semis:[0,3,5,7,10],deg:[1,3,4,5,7],name:'pentatónica de Mi menor'},
+  seq:[
+   {c:'C',b:2,g:'♭VI',f:'S',t:'El viaje empieza lejos de casa: C es el ♭VI de Mi. Fíjate en el patrón: cada acorde está una quinta por encima del anterior.'},
+   {c:'G',b:2,g:'♭III',f:'T',t:'Una quinta por encima de C. G es el ♭III de Mi: viene de Mi menor, y por eso la canción suena a blues-rock aunque acabe en Mi mayor.'},
+   {c:'D',b:2,g:'♭VII',f:'S',t:'♭VII: el acorde prestado más típico del rock. Seguimos subiendo por quintas: G → D.'},
+   {c:'A',b:2,g:'IV',f:'S',t:'IV de Mi: el primer acorde que ya es de la tonalidad. Un salto de quinta más y estamos en casa.'},
+   {c:'E',b:4,g:'I',f:'T',t:'Casa: Mi mayor. Llegas tras cuatro saltos de quinta seguidos, y por eso suena a llegada.'},
+   {c:'E',b:4,g:'I',f:'T',t:'Segundo compás en Mi, antes de volver a empezar en C. Buen sitio para un relleno con la pentatónica de Mi menor (modo Improvisar).'}]}
+ ,{id:'letitbe',title:'Let It Be',artist:'The Beatles',year:1970,album:'Let It Be',bpm:72,drum:'ballad',cols:4,
+  tempoTxt:'tempo de la grabación ≈ 70–80 ppm',key:'Do mayor',form:'estrofa y estribillo de 4 compases, con dos acordes por compás',
+  yt:[{l:'▶ Escuchar la original',q:'The Beatles Let It Be official audio'},{l:'▶ Clases de guitarra',q:'Let It Be Beatles guitar lesson chords'},{l:'▶ Clases en español',q:'Let It Be Beatles clase guitarra tutorial español'}],
+  about:`<p><b>Forma.</b> Estrofa: C G Am F | C G F C. Estribillo: Am G F C | C G F C. Dos acordes por compás (en algunas partituras aparece en 2/4, un acorde por compás: es lo mismo).</p>
+<p><b>Por qué es buena para aprender.</b> Con solo cuatro acordes abiertos (C, G, Am y F) tocas la canción entera, y aprendes la progresión más usada del pop: I – V – vi – IV.</p>
+<p><b>La armonía.</b> La estrofa acaba con F → C (IV → I): la cadencia plagal, la del «amén» de los himnos, que le da ese aire de gospel. El estribillo empieza en Am, el relativo menor, y el bajo baja por grados: La – Sol – Fa.</p>
+<p><b>El Fa.</b> Si la cejilla aún cuesta, aquí va el Fa pequeño de cuatro cuerdas (xx3211): mismo acorde, sin cejilla completa.</p>
+<p class="muted">Aquí tienes la armonía, el análisis y ejercicios propios. La parte exacta y la letra no se incluyen porque tienen derechos de autor.</p>`,
+  C:{C:{r:0,q:'maj',fr:[null,3,2,0,1,0]},G:{r:7,q:'maj',fr:[3,2,0,0,0,3]},Am:{r:9,q:'min',fr:[null,0,2,2,1,0]},F:{r:5,q:'maj',fr:[null,null,3,2,1,1]}},
+  scale:{r:0,semis:[0,2,4,7,9],deg:[1,2,3,5,6],name:'pentatónica de Do mayor'},
+  seq:[
+   {c:'C',b:2,g:'I',f:'T',sec:'Estrofa',t:'Tónica: casa. La estrofa abre con los cuatro acordes más famosos del pop: I – V – vi – IV.'},
+   {c:'G',b:2,g:'V',f:'D',t:'Dominante: tensión. Comparte Sol con C, por eso el cambio es natural.'},
+   {c:'Am',b:2,g:'vi',f:'T',t:'vi: el relativo menor de Do. Comparte Do y Mi con C: suena a «Do con nostalgia».'},
+   {c:'F',b:2,g:'IV',f:'S',t:'Subdominante. Esta vuelta (Do – Sol – La menor – Fa) está en cientos de canciones.'},
+   {c:'C',b:2,g:'I',f:'T',t:'Vuelta a casa para la segunda mitad de la estrofa.'},
+   {c:'G',b:2,g:'V',f:'D',t:'Otra vez el V…'},
+   {c:'F',b:2,g:'IV',f:'S',t:'…pero ahora baja al IV en lugar de ir a Am: V → IV, la bajada típica del rock y del gospel.'},
+   {c:'C',b:2,g:'I',f:'T',t:'IV → I: cadencia plagal, la del «amén». Reposo suave, muy de himno.'},
+   {c:'Am',b:2,g:'vi',f:'T',sec:'Estribillo',t:'El estribillo arranca en el relativo menor: más emoción. El bajo empieza a bajar: La…'},
+   {c:'G',b:2,g:'V',f:'D',t:'…Sol…'},
+   {c:'F',b:2,g:'IV',f:'S',t:'…Fa, y resuelve en Do.'},
+   {c:'C',b:2,g:'I',f:'T',t:'Casa. El estribillo usa los mismos acordes que la estrofa, pero empezando por Am.'},
+   {c:'C',b:2,g:'I',f:'T',t:'Cierre igual que la estrofa: I – V – IV – I.'},
+   {c:'G',b:2,g:'V',f:'D',t:'Dominante.'},
+   {c:'F',b:2,g:'IV',f:'S',t:'V → IV, la bajada.'},
+   {c:'C',b:2,g:'I',f:'T',t:'Cadencia plagal: reposo. De aquí se vuelve a la estrofa.'}]}
+];
 const curSong=()=>SONGS.find(x=>x.id===S.sgId)||SONGS[0];
 const SG={playing:false,timer:0,next:0,step:0,seq:[],gen:0,beat:-1};let sgCur=0;
 const sgHz=sg=>S.sgZone==='h'&&Object.values(sg.C).some(d=>d.h);
@@ -2417,7 +2462,7 @@ function sgName(ch){return ch.q==='add9'?nn(ch.root)+'add9':cname(ch)}
 function sgOrn(sg,k){const v=sgVo(sg,k),r=v.ch.root.pc,ok={[(r+2)%12]:'9',[(r+5)%12]:'4'},out=[];
   v.notes.filter(n=>n.s>=3).forEach(n=>{for(const d of [1,2]){const f=n.f+d;if(f>FR)continue;const pc=(OPEN[n.s]+f)%12;if(ok[pc]&&!v.notes.some(m=>m.s===n.s&&m.f===f)){out.push({s:n.s,f,from:n.f,lab:ok[pc]});break}}});return out}
 function sgItems(){const sg=curSong(),n=sg.seq.length;if(S.sgLoop==='pair'){const a=sgCur%n;return [a,(a+1)%n]}return sg.seq.map((_,i)=>i)}
-const sgOff=()=>S.sgTune==='eb'?-1:0;
+const sgOff=()=>S.sgTune==='eb'&&curSong().tuneEb?-1:0;
 function sgStrum(notes,t,vel=1,gap=.022){const o=sgOff(),q=[...notes].sort((a,b)=>midi(a)-midi(b));q.forEach((n,i)=>pluck(midi(n)+o,t+i*gap,vel*(1-i*.05),2.4,n.s))}
 function sgBuild(){SG.seq=[];sgItems().forEach(i=>{const it=curSong().seq[i];for(let b=0;b<it.b;b++)SG.seq.push({i,b,len:it.b})})}
 function sgIcon(){$('sgPlay').innerHTML=SG.playing?'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';$('sgPlay').setAttribute('aria-label',SG.playing?'Parar':'Reproducir')}
@@ -2428,7 +2473,7 @@ function sgTick(){if(!SG.playing||!AC)return;const spb=60/(S.sgBpm||curSong().bp
   const now=AC.currentTime;if(SG.next<now-.03){const miss=Math.ceil((now+.03-SG.next)/spb);SG.step=(SG.step+miss)%SG.seq.length;SG.next+=miss*spb}
   while(SG.next<AC.currentTime+.12){const ii=SG.step%SG.seq.length;sgSched(SG.seq[ii],SG.next,spb,ii);SG.next+=spb;SG.step=(SG.step+1)%SG.seq.length}}
 function sgSched(bt,t,spb,ii){const sg=curSong(),it=sg.seq[bt.i],v=sgVo(sg,it.c),total=SG.seq.length;
-  if(S.drums)drumBeat('ballad',ii,t,spb,total,ii===0);
+  if(S.drums)drumBeat(curSong().drum||'ballad',ii,t,spb,total,ii===0);
   if(S.click)click(t,bt.b===0);
   if(S.bass&&!it.hold&&bt.b%2===0)bassNote((v.ch.root.pc+12+sgOff())%12,t,spb*Math.min(2,bt.len-bt.b)*.92);
   if(S.guitar){const mode=S.sgMode||'link';
@@ -2457,10 +2502,10 @@ function renderSongs(){
   seg($('sgLoop'),[{v:'all',l:'Toda la canción'},{v:'pair',l:'Solo este cambio'}],S.sgLoop||'all',v=>{S.sgLoop=v;save();if(SG.playing){sgStop();sgStart()}renderSongs()},true);
   seg($('sgZone'),[{v:'o',l:'Acordes abiertos'},{v:'h',l:'Zona de Hendrix'}],S.sgZone==='h'?'h':'o',v=>{S.sgZone=v;save();renderSongs()},true);
   seg($('sgTune'),[{v:'std',l:'Normal (Mi)'},{v:'eb',l:'Como el disco (Mi♭)'}],S.sgTune==='eb'?'eb':'std',v=>{S.sgTune=v;save();renderSongs()},true);
-  $('sgTune').parentElement.hidden=!sg.tuneEb;
+  $('sgTune').parentElement.hidden=!sg.tuneEb;$('sgZone').parentElement.hidden=!Object.values(sg.C).some(d=>d.h);
   seg($('sgInst'),[{v:'guitar',l:'Guitarra'},{v:'bass',l:'Bajo'},{v:'drums',l:'Batería'},{v:'click',l:'Metrónomo'}].map(o=>Object.assign(o,{l:(S[o.v]?'✓ ':'')+o.l})),null,v=>{S[v]=!S[v];save();renderSongs()},true);
   $('sgInst').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',!!S[['guitar','bass','drums','click'][i]]));
-  $('sgMeta').innerHTML=`<b>${sg.artist}</b> · ${sg.year} · ${sg.album} — ${sg.key} · ${sg.form} · tempo de la grabación ≈ 71 ppm (las fuentes dan entre 64 y 71; aquí ${S.sgBpm})${S.sgTune==='eb'?' · <b>suena medio tono abajo, como el disco: afina tu guitarra en Mi♭ para tocar encima</b>':''}`;
+  $('sgMeta').innerHTML=`<b>${sg.artist}</b> · ${sg.year} · ${sg.album} — ${sg.key} · ${sg.form} · ${sg.tempoTxt} (aquí ${S.sgBpm})${sg.tuneEb&&S.sgTune==='eb'?' · <b>suena medio tono abajo, como el disco: afina tu guitarra en Mi♭ para tocar encima</b>':''}`;
   $('sgAboutTxt').innerHTML=sg.about;
   $('sgYt').innerHTML=(sg.yt||[]).map(y=>`<a class="chip" href="https://www.youtube.com/results?search_query=${encodeURIComponent(y.q)}" target="_blank" rel="noopener">${y.l}</a>`).join('')+'<span class="muted">Se abren en YouTube. Fíjate en la mano izquierda: ahí ves en qué zona del mástil se toca cada acorde.</span>';$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`;
   $('sgDn').onclick=()=>{S.sgBpm=Math.max(40,S.sgBpm-4);save();$('sgBpm').innerHTML=`${S.sgBpm}<small> BPM</small>`};
@@ -2470,7 +2515,8 @@ function renderSongStage(){
   const sg=curSong(),n=sg.seq.length;if(sgCur>=n)sgCur=0;const nx=(sgCur+1)%n,it=sg.seq[sgCur],nt=sg.seq[nx],mode=S.sgMode||'link';
   // Compases
   let bars=[],acc=[],bt=0;sg.seq.forEach((x,i)=>{acc.push(i);bt+=x.b;if(bt>=4){bars.push(acc);acc=[];bt=0}});if(acc.length)bars.push(acc);
-  $('sgTime').innerHTML=bars.map((B,k)=>`<div class="sg-bar"><span class="sg-bn">${k+1}</span>${B.map(i=>{const x=sg.seq[i],ch=sgChord(sg,x.c);return `<button type="button" class="sg-ch f${x.f}c${i===sgCur?' on':''}${i===nx&&SG.playing?' nx':''}${x.hold?' hold':''}" data-i="${i}" style="flex:${x.b}"><span class="rn">${x.hold?'·':x.g}</span><span class="cn">${x.hold?'respiro':sgName(ch)}</span></button>`}).join('')}</div>`).join('');
+  $('sgTime').style.gridTemplateColumns=`repeat(${sg.cols||5},minmax(0,1fr))`;
+  $('sgTime').innerHTML=bars.map((B,k)=>`<div class="sg-bar"><span class="sg-bn">${k+1}${sg.seq[B[0]].sec?` · <b>${sg.seq[B[0]].sec}</b>`:''}</span>${B.map(i=>{const x=sg.seq[i],ch=sgChord(sg,x.c);return `<button type="button" class="sg-ch f${x.f}c${i===sgCur?' on':''}${i===nx&&SG.playing?' nx':''}${x.hold?' hold':''}" data-i="${i}" style="flex:${x.b}"><span class="rn">${x.hold?'·':x.g}</span><span class="cn">${x.hold?'respiro':sgName(ch)}</span></button>`}).join('')}</div>`).join('');
   $('sgTime').onclick=e=>{const b=e.target.closest('.sg-ch');if(!b)return;sgCur=+b.dataset.i;if(SG.playing){sgStop();sgStart()}else{renderSongStage();const ac=audio();if(ac){unlock();sgStrum(sgVo(sg,sg.seq[sgCur].c).notes,ac.currentTime+.05,.9,.03)}}};
   // Profesor
   const v=sgVo(sg,it.c),w=sgVo(sg,nt.c),FNL={T:'tónica · reposo',S:'subdominante · movimiento',D:'dominante · tensión'};
